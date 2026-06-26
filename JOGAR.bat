@@ -1,6 +1,4 @@
 @echo off
-:: Configura codificação de texto para UTF-8 para exibir acentos corretamente
-chcp 65001 > nul
 echo ===================================================
 echo             CORPORATE DRAFT GAME
 echo ===================================================
@@ -8,19 +6,19 @@ echo.
 echo Iniciando o jogo...
 echo.
 
-:: Verifica se o Node.js está instalado
+:: Verifica se o Node.js esta instalado
 where node >nul 2>nul
 if %errorlevel% neq 0 (
-    echo [ERRO] O Node.js não foi detectado no computador.
+    echo [ERRO] O Node.js nao foi detectado no computador.
     echo Por favor, instale o Node.js em https://nodejs.org/ antes de jogar.
     echo.
     pause
     exit
 )
 
-:: Se a pasta node_modules não existir, roda a instalação automaticamente
+:: Se a pasta node_modules nao existir, roda a instalacao automaticamente
 if not exist node_modules (
-    echo Detectada primeira execução. Instalando dependências...
+    echo Detectada primeira execucao. Instalando dependencias...
     echo Isso pode levar cerca de 1 minuto. Por favor, aguarde.
     echo.
     call npm install
@@ -40,7 +38,7 @@ echo Abrindo o jogo no navegador...
 start http://localhost:5173
 
 echo ===================================================
-echo O jogo está rodando em segundo plano.
+echo O jogo esta rodando em segundo plano.
 echo Para fechar tudo, basta fechar as janelas do terminal.
 echo ===================================================
 echo.

@@ -1,0 +1,126 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 32px 32px 32px;
+  background: var(--panel-bg-slate);
+  border-radius: 24px;
+  border: 4px solid #12131A;
+  box-shadow: 0 12px 0px #12131A;
+  margin: auto;
+  max-width: 600px;
+  width: 100%;
+  position: relative;
+}
+
+.title {
+  margin-top: 10px;
+  margin-bottom: 24px;
+  color: #FFFFFF;
+  text-shadow: 2px 2px 0px #12131A;
+  font-size: 1.8rem;
+}
+
+.resultsList {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.resultRow {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel-inner-slate);
+  border: 3px solid #12131A;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 0px #12131A;
+  transition: transform 0.15s ease;
+}
+
+.resultRow:hover {
+  transform: translateY(-2px);
+}
+
+.playerHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.rank {
+  font-family: var(--font-family-chunky);
+  font-weight: 800;
+  color: var(--accent-color);
+  font-size: 1.3rem;
+  text-shadow: 1.5px 1.5px 0px #12131A;
+}
+
+.name {
+  flex: 1;
+  text-align: left;
+  font-family: var(--font-family-chunky);
+  font-weight: 900;
+  font-size: 1.25rem;
+  color: #FFFFFF;
+  text-shadow: 1.5px 1.5px 0px #12131A;
+}
+
+.score {
+  font-family: var(--font-family-chunky);
+  font-weight: 700;
+  color: var(--accent-color);
+  font-size: 1.3rem;
+  text-shadow: 1.5px 1.5px 0px #12131A;
+}
+
+.coins {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.breakdownContainer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  background: rgba(0, 0, 0, 0.35);
+  border-top: 3px solid #12131A;
+}
+
+.breakdownContainer.expanded {
+  max-height: 500px; /* arbitrary large height for transition */
+}
+
+.breakdownContent {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.breakdownRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 2px solid rgba(18, 19, 26, 0.5);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.breakdownRow:last-child {
+  border-bottom: none;
+}
+
+.categoryLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+

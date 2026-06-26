@@ -1,0 +1,223 @@
+/* ─── Card fly-up when built ─────────────────────────────── */
+@keyframes cardBuild {
+  0%   { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; filter: brightness(1); }
+  35%  { transform: scale(1.18) translateY(-40px) rotate(-3deg); opacity: 1; filter: brightness(1.6) drop-shadow(0 0 12px rgba(250,204,21,0.6)); }
+  100% { transform: scale(0.3) translateY(-240px) rotate(6deg); opacity: 0; }
+}
+
+/* ─── Remaining cards slide out to the right ──────────────── */
+@keyframes cardSlideRight {
+  0%   { transform: translateX(0); opacity: 1; }
+  30%  { opacity: 1; }
+  100% { transform: translateX(180px); opacity: 0; }
+}
+
+/* ─── Cards enter from the left (received from left player) ── */
+@keyframes cardEnterFromLeft {
+  0%   { transform: translateX(-240px) scale(0.8); opacity: 0; }
+  60%  { transform: translateX(12px) scale(1.02); opacity: 1; }
+  100% { transform: translateX(0) scale(1); opacity: 1; }
+}
+
+/* ─── 5th card pulled from deck (enters from top-right) ───── */
+@keyframes cardPullFromDeck {
+  0%   { transform: translateX(180px) translateY(-100px) rotate(12deg) scale(0.6); opacity: 0; }
+  50%  { transform: translateX(0) translateY(-15px) rotate(-2deg) scale(1.05); opacity: 1; filter: brightness(1.4) drop-shadow(0 0 10px rgba(99,102,241,0.6)); }
+  100% { transform: translateX(0) translateY(0) rotate(0deg) scale(1); opacity: 1; filter: none; }
+}
+
+/* ─── Waiting screen fades in gently ─────────────────────── */
+@keyframes fadeInWaiting {
+  0%   { opacity: 0; transform: scale(0.96) translateY(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ─── Animation classes ──────────────────────────────────── */
+.buildingCard {
+  animation: cardBuild 0.55s cubic-bezier(0.36, 0, 0.66, -0.56) forwards !important;
+  pointer-events: none;
+  z-index: 999 !important;
+}
+
+.slidingOutCard {
+  animation: cardSlideRight 0.4s ease-in forwards !important;
+  pointer-events: none;
+}
+
+.enterFromLeft {
+  animation: cardEnterFromLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.enterFromDeck {
+  animation: cardPullFromDeck 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.waitingBox {
+  animation: fadeInWaiting 0.5s ease both;
+  text-align: center;
+  padding: 32px;
+  background: var(--panel-inner-slate);
+  border: 4px solid #12131A;
+  border-radius: 16px;
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.waitingBox h2 {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+  text-shadow: 2px 2px 0px #12131A;
+}
+
+/* ─── Layout ─────────────────────────────────────────────── */
+.handContainer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 1000px;
+  background: rgba(30, 32, 43, 0.96);
+  backdrop-filter: blur(10px);
+  border: 4px solid #12131A;
+  border-bottom: none;
+  border-radius: 24px 24px 0 0;
+  padding: 10px 24px 12px 24px;
+  box-shadow: 0 -8px 0px #12131A;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.floatingHand {
+  bottom: -125px; /* Recolhe a mão deixando apenas o topo das cartas visível */
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  transition: bottom 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  pointer-events: none; /* Cliques passam através da área transparente */
+}
+
+.floatingHand:hover {
+  bottom: 0px; /* Mostra a mão por completo no hover */
+  pointer-events: auto; /* Torna todo o contêiner interativo para evitar engasgos */
+}
+
+.title {
+  font-family: var(--font-family-chunky);
+  font-size: 0.92rem;
+  color: var(--accent-color);
+  margin-bottom: 4px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 1.5px 1.5px 0px #12131A;
+}
+
+.cardsWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-top: 6px;
+  margin-bottom: 8px;
+  min-height: 200px;
+  position: relative;
+  padding: 0 40px;
+  width: 100%;
+  pointer-events: auto; /* Permite interações na hitbox das cartas */
+}
+
+/* Card Item Fanning (overlap, angle, translation) */
+.cardItem {
+  transform: rotate(var(--angle)) translateY(var(--translate-y)) scale(0.85);
+  transform-origin: bottom center;
+  transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), z-index 0s;
+  margin: 0 -28px; /* Overlap cards in hand */
+  position: relative;
+  z-index: 1;
+  pointer-events: auto; /* Garante interatividade contínua */
+}
+
+.cardItem:hover {
+  transform: translateY(-50px) scale(1.3) rotate(0deg) !important;
+  z-index: 100 !important;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 10px;
+  z-index: 10;
+  pointer-events: auto; /* Permite clicar nos botões de ação */
+}
+
+/* Modais da Mão (ex: Trade Modal) */
+.modalOverlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  backdrop-filter: blur(4px);
+  pointer-events: auto; /* Permite interações dentro do modal */
+}
+
+.modalContent {
+  background: var(--panel-bg-burgundy);
+  padding: 44px 28px 28px 28px;
+  border-radius: 24px;
+  border: 4px solid #12131A;
+  max-width: 520px;
+  width: 90%;
+  box-shadow: 0 12px 0px #12131A;
+  position: relative;
+}
+
+.modalContent h3 {
+  margin-top: 10px;
+  color: #FFFFFF;
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+  text-shadow: 2px 2px 0px #12131A;
+}
+
+.modalList {
+  background: var(--panel-inner-burgundy);
+  border: 3px solid #12131A;
+  padding: 16px;
+  border-radius: 12px;
+  list-style: none;
+  margin: 16px 0;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.modalList li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.modalList li:last-child { margin-bottom: 0; }
+
+.ruleReminder {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 24px;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+

@@ -1,0 +1,37 @@
+@keyframes floatUp {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  70%  { opacity: 1; transform: translateY(-60px) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-100px) scale(0.9); }
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 180px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 100px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  z-index: 9999;
+  animation: floatUp 1.4s ease-out forwards;
+  white-space: nowrap;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.4);
+}
+
+.coin {
+  background: linear-gradient(135deg, #92400e, #fcd34d);
+  color: #fff8dc;
+  border: 2px solid #fbbf24;
+}
+
+.point {
+  background: linear-gradient(135deg, #1e3a8a, #60a5fa);
+  color: #e0f2fe;
+  border: 2px solid #3b82f6;
+}

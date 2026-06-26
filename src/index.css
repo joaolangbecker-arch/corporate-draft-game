@@ -1,0 +1,201 @@
+:root {
+  /* Colors */
+  --primary-bg: #1A1C23; /* Carvão Profundo */
+  --secondary-bg: #222530; /* Fundo interno do painel */
+  --accent-color: #FBBF24; /* Dourado / Ouro */
+  
+  --panel-border: #12131A; /* Borda externa grossa e escura */
+  --panel-bg-burgundy: #4A151D; /* Cor principal de painel (Conflito/Vermelho) */
+  --panel-inner-burgundy: #2E0E12; /* Fundo interno mais escuro (Burgundy) */
+  
+  --panel-bg-slate: #2B2E3C; /* Cor principal de painel (Slate/Corporate) */
+  --panel-inner-slate: #1D1E26; /* Fundo interno mais escuro (Slate) */
+
+  --text-main: #FFFFFF;
+  --text-muted: #A3A6B4;
+  
+  /* Card Colors (Vibrant, Vector & Solid) */
+  --card-brown: #8E5A35;
+  --card-gray: #6B7280;
+  --card-blue: #3B82F6;
+  --card-yellow: #EAB308;
+  --card-red: #EF4444;
+  --card-green: #10B981;
+  --card-purple: #8B5CF6;
+  --card-black: #1E293B;
+  --card-wonder: #D946EF;
+
+  /* Typography */
+  --font-family-chunky: 'Lilita One', 'Montserrat Black', system-ui, sans-serif;
+  --font-family-body: 'Montserrat', 'Outfit', sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-weight: 600;
+  background-color: var(--primary-bg);
+  /* Vignette Effect (Bordas escurecidas e centro iluminado) */
+  background-image: radial-gradient(circle, #252834 0%, #0F1015 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #14151B;
+}
+::-webkit-scrollbar-thumb {
+  background: #2E313E;
+  border: 3px solid #14151B;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3F4355;
+}
+
+/* Global Typography Helpers */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-chunky);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-shadow: 2px 2px 0px #12131A;
+  margin-top: 0;
+  color: #FFFFFF;
+}
+
+/* Pure CSS Folded Ribbon Component Styles */
+.ribbonContainer {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ribbonFront {
+  background: #EF4444; /* Vermelho padrão vibrante */
+  color: #FFFFFF;
+  padding: 6px 28px;
+  font-family: var(--font-family-chunky);
+  font-size: 1.25rem;
+  letter-spacing: 1px;
+  border: 4px solid #12131A;
+  border-radius: 8px;
+  box-shadow: 0 6px 0px #12131A;
+  text-shadow: 2px 2px 0px #12131A;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+.ribbonLeft, .ribbonRight {
+  position: absolute;
+  top: 6px;
+  background: #B91C1C; /* Vermelho escuro */
+  width: 20px;
+  height: 28px;
+  border: 4px solid #12131A;
+  z-index: 1;
+}
+
+.ribbonLeft {
+  left: -14px;
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  box-shadow: -3px 4px 0px #12131A;
+}
+
+.ribbonRight {
+  right: -14px;
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+  box-shadow: 3px 4px 0px #12131A;
+}
+
+.ribbonFoldLeft, .ribbonFoldRight {
+  position: absolute;
+  top: 26px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  z-index: 0;
+}
+
+.ribbonFoldLeft {
+  left: 2px;
+  border-width: 0 6px 6px 0;
+  border-color: transparent #12131A transparent transparent;
+}
+
+.ribbonFoldRight {
+  right: 2px;
+  border-width: 0 0 6px 6px;
+  border-color: transparent transparent transparent #12131A;
+}
+
+/* Ribbon Color Modifiers */
+.ribbonGold .ribbonFront { background: #FBBF24; color: #1E1B4B; text-shadow: none; }
+.ribbonGold .ribbonLeft, .ribbonGold .ribbonRight { background: #D97706; }
+
+.ribbonBlue .ribbonFront { background: #3B82F6; }
+.ribbonBlue .ribbonLeft, .ribbonBlue .ribbonRight { background: #1D4ED8; }
+
+.ribbonGray .ribbonFront { background: #6B7280; }
+.ribbonGray .ribbonLeft, .ribbonGray .ribbonRight { background: #4B5563; }
+
+/* Chunky Tactile Buttons */
+.chunkyBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #3B82F6;
+  color: #FFFFFF;
+  border: 4px solid #12131A;
+  border-radius: 12px;
+  padding: 10px 24px;
+  font-family: var(--font-family-body);
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-shadow: 1.5px 1.5px 0px #12131A;
+  box-shadow: 0 6px 0px #12131A;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+  user-select: none;
+}
+
+.chunkyBtn:hover:not(:disabled) {
+  filter: brightness(1.1) saturate(1.15);
+}
+
+.chunkyBtn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0px #12131A;
+}
+
+.chunkyBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.8);
+}
+
+.chunkyBtnGreen { background: #10B981; }
+.chunkyBtnRed { background: #EF4444; }
+.chunkyBtnGold { background: #FBBF24; color: #1E1B4B; text-shadow: none; }
+.chunkyBtnGray { background: #4B5563; }
+
